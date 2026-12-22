@@ -13,17 +13,17 @@ jobs:
 
     steps:
       - name: Clone repository
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
       - name: Set up Go
-        uses: actions/setup-go@v6
+        uses: actions/setup-go@v7
         with:
           go-version-file: go.mod
 
       - name: Verify code formatting
         run: |
           go install mvdan.cc/gofumpt@latest
-          test -z $(gofumpt -l .)
+          test -z "$(gofumpt -l .)"
 
       - name: Run linter
         run: |

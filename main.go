@@ -29,7 +29,7 @@ func main() {
 	logOpts := slog.HandlerOptions{Level: slog.LevelDebug}
 	logHandler := slog.NewTextHandler(os.Stdout, &logOpts)
 	slog.SetDefault(slog.New(logHandler))
-	log.SetFlags(log.Flags() &^ (log.Ldate))
+	log.SetFlags(log.Flags() &^ log.Ldate)
 
 	var err error
 	token := os.Getenv("TELEGRAM_BOT_TOKEN")
