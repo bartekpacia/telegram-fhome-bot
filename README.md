@@ -6,6 +6,24 @@ go build
 
 ## Install
 
+**Docker**
+
+Pushing a `v*` tag publishes a Linux image for amd64 and arm64 to GitHub
+Container Registry. Stable releases also update `latest`.
+
+Copy `.env.sample` to `.env`, fill in the required values, then run the bot.
+
+```console
+docker run --rm --env-file .env ghcr.io/bartekpacia/telegram-fhome-bot:latest
+```
+
+To build and run from source locally, use the following commands.
+
+```console
+docker build -t telegram-fhome-bot .
+docker run --rm --env-file .env telegram-fhome-bot
+```
+
 **macOS**
 
 TBD
